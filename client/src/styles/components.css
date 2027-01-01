@@ -1,0 +1,149 @@
+@layer components {
+    .panel {
+        min-width: 0;
+        padding: clamp(1rem, 2vw, 1.5rem);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-panel);
+        box-shadow: var(--shadow-panel);
+        background: var(--color-surface);
+        overflow-wrap: anywhere;
+    }
+    .panel[data-size=sm] { padding: 1rem }
+    .panel > h2 {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        border-bottom: 1px solid var(--color-line);
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+    .panel > h2 svg {
+        color: var(--brand-primary);
+        background: var(--brand-soft);
+        border-radius: var(--radius-control);
+        padding: .45rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        flex: none;
+    }
+    .ui-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .45rem;
+        min-height: 2.55rem;
+        padding: .45rem .85rem;
+        border: 1px solid var(--brand-line);
+        border-radius: var(--radius-control);
+        font-size: .93rem;
+        font-weight: 600;
+        background: var(--brand-soft);
+        color: var(--brand-primary);
+    }
+    .ui-button[data-variant=primary] {
+        background: var(--brand-primary);
+        color: var(--brand-on-primary);
+        border-color: transparent;
+    }
+    .ui-button[data-variant=quiet] { background: transparent; border-color: transparent }
+    .ui-button[data-size=sm] { min-height: 2.2rem; font-size: .87rem; padding: .3rem .7rem }
+    .ui-button[data-size=lg] { min-height: 3.15rem; font-size: 1.05rem }
+    .ui-button svg { width: 1.2rem; height: 1.2rem; flex: none }
+    .ui-button:enabled:hover { filter: brightness(.94) }
+    .ui-button[aria-busy=true] { cursor: wait }
+    .ui-field { display: grid; min-width: 0; gap: .35rem }
+    .ui-field label { color: var(--color-heading); font-size: .94rem; font-weight: 600 }
+    .ui-field :is(input,select,textarea) {
+        width: 100%;
+        min-width: 0;
+        padding: .65rem .8rem;
+        border: 1px solid var(--color-control-border);
+        border-radius: var(--radius-control);
+        background: var(--color-surface);
+        color: var(--color-heading);
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .ui-field[data-density=compact] :is(input,select,textarea) { padding: .4rem .65rem }
+    .ui-field textarea { resize: vertical }
+    .ui-field :is(input,select,textarea):focus { border-color: var(--color-focus) }
+    .ui-field :is([aria-invalid=true], :user-invalid) { border-color: var(--color-danger) }
+    .ui-field :disabled { background: var(--color-subtle); color: var(--color-muted) }
+    .ui-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .32rem .8rem;
+        border-radius: 99rem;
+        background: var(--color-subtle);
+        color: var(--color-body);
+        font-size: .87rem;
+        font-weight: 600;
+    }
+    .ui-badge[data-tone=positive] { background: var(--color-positive-bg); color: var(--color-positive) }
+    .ui-alert {
+        display: flex;
+        gap: .75rem;
+        padding: 1rem;
+        border: 1px solid var(--brand-line);
+        border-radius: var(--radius-control);
+        color: var(--brand-primary);
+        background: var(--brand-soft);
+        overflow-wrap: anywhere;
+    }
+    .ui-alert svg { flex: none; margin-top: .1rem }
+    [data-tone=danger] {
+        color: var(--color-danger);
+        background: var(--color-danger-bg);
+        border-color: var(--color-danger-line);
+    }
+    [data-tone=warning] {
+        color: var(--color-warning);
+        background: var(--color-warning-bg);
+        border-color: var(--color-warning-line);
+    }
+    :is([data-tone=danger],[data-tone=warning]) :is(h2,strong,h2 svg) {
+        color: inherit;
+        border-color: currentColor;
+        background: transparent;
+    }
+    .ui-tabs { margin-top: 1.6rem; text-align: left }
+    .ui-tabs [role=tablist] { display: flex; border-bottom: 1px solid var(--color-line) }
+    .ui-tabs [role=tab] {
+        flex: 1;
+        min-width: 0;
+        padding: .7rem .35rem;
+        border-bottom: 3px solid transparent;
+        font-size: .93rem;
+        font-weight: 600;
+    }
+    .ui-tabs [aria-selected=true] { color: var(--brand-primary); border-color: currentColor }
+    .ui-tabs [role=tabpanel] { padding: 1rem .5rem; font-size: .93rem }
+    .ui-accordion h3 { margin: 0 }
+    .ui-accordion > h3 > button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: .65rem 0;
+        font-size: .93rem;
+        color: var(--brand-primary);
+    }
+    .ui-accordion [aria-expanded=true] svg { transform: rotate(180deg) }
+    .ui-accordion [role=region] { padding-bottom: .5rem; font-size: .93rem }
+    .ui-accordion > h3 > button:enabled:hover, .ui-tabs [role=tab]:enabled:hover { background: var(--brand-soft) }
+    .empty { text-align: center; padding: 1.25rem 0 .5rem }
+    .empty h3 { font-size: 1.25rem; margin: 1rem 0 .4rem }
+    .empty > p { max-width: 23rem; margin: auto }
+    .art {
+        display: grid;
+        place-items: center;
+        margin: auto;
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: var(--radius-panel);
+        background: var(--brand-soft);
+        color: var(--brand-primary);
+    }
+    .art svg { width: 2.4rem; height: 2.4rem; stroke-width: 1.6 }
+}

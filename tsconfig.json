@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"ES2023","module":"ESNext","moduleResolution":"Bundler","allowImportingTsExtensions":true,"verbatimModuleSyntax":true,"jsx":"react-jsx","skipLibCheck":true},"include":["client/src","shared","server/src"]}

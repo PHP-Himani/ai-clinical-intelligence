@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./components.css";
+@import "./shell.css";
+@import "./workspace.css";
+
+@layer base {
+    :root { font: 15px/1.55 "Segoe UI", Arial, sans-serif; color: var(--color-body); background: var(--color-canvas) }
+    h1,h2,h3,strong { color: var(--color-heading); font-weight: 600 }
+    h1 { font-size: 1.4rem; letter-spacing: -.03em; line-height: 1.25 }
+    h2 { font-size: 1.22rem; letter-spacing: -.02em }
+    h3 { margin: .85rem 0 .25rem }
+    h3:first-letter { text-transform: uppercase }
+    ul { list-style: disc; padding-left: 1.35rem }
+    article p { margin-top: .4rem }
+    small { color: var(--color-muted); font-weight: 400; font-size: .87rem }
+    ::placeholder { color: var(--color-muted) }
+    :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px }
+    button { cursor: pointer }
+    :disabled { cursor: not-allowed }
+    button:disabled { opacity: .68 }
+}
+
+.intro { padding: 1.5rem 0 1.25rem }
+.intro h1 { font-size: 1.85rem; margin-bottom: .3rem }
+.clinical-entry { max-width: 56rem; margin-inline: auto; padding-top: clamp(.25rem, 4vh, 3rem) }
+.clinical-entry .intro { text-align: center; padding-bottom: 1.65rem }
+.narrative-form { padding: clamp(1rem, 3vw, 2rem) }
+.case-selector { min-width: 0; margin-bottom: 1.35rem; padding-bottom: 1.3rem; border-bottom: 1px solid var(--color-line) }
+.case-selector legend { margin-bottom: .7rem; color: var(--color-muted); font-weight: 600; font-size: .92rem }
+.case-selector .ui-button { border-radius: 1.5rem; min-height: 2.3rem }
+.case-selector [aria-pressed=true] { background: var(--brand-primary); color: var(--brand-on-primary) }
+.narrative-form .ui-field label { font-size: 1.07rem }
+.narrative-form textarea { line-height: 1.65; padding: 1rem }
+.narrative-form .ui-accordion { margin-top: .45rem }
+.narrative-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.25rem;
+    margin-top: .65rem;
+}
+.narrative-actions small { flex: 1 1 17rem; max-width: 24rem }
+.narrative-actions small svg { color: var(--brand-accent) }
+.narrative-actions > div { margin-left: auto }
+.narrative-actions [type=submit] { padding-inline: 1.5rem }
+
+@media (max-width:680px) {
+    .narrative-actions > div { width: 100%; flex-wrap: wrap }
+    .narrative-actions [type=submit] { flex: 1; padding-inline: .8rem }
+    .clinical-entry .intro { text-align: left }
+    .intro h1 { font-size: 1.65rem }
+    .empty { padding: .75rem 0 }
+    .ui-field :is(input,select,textarea) { font-size: 16px }
+}
+@media print {
+    form,.intro,.actions,.status,.pending { display: none !important }
+    .workspace,#report { display: block }
+    .panel { break-inside: avoid; box-shadow: none; margin-bottom: 10px }
+    :root { background: var(--color-surface); font-size: 12px }
+}

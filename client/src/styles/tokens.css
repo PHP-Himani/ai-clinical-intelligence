@@ -1,0 +1,53 @@
+/* Override the brand variables at the application boundary. Safety colors stay independent. */
+:root {
+    --brand-primary: #1759bf;
+    --brand-on-primary: #ffffff;
+    --brand-accent: #08766f;
+}
+@theme inline {
+    --color-primary: var(--brand-primary);
+    --color-on-primary: var(--brand-on-primary);
+    --color-accent: var(--brand-accent);
+}
+@theme static {
+    --color-canvas: #f4f7fb;
+    --color-surface: #fff;
+    --color-subtle: #eef3f9;
+    --color-heading: #152d49;
+    --color-body: #41556e;
+    --color-muted: #536880;
+    --color-line: #d9e3ee;
+    --color-control-border: #8193a9;
+    --color-focus: #114db1;
+    --color-danger: #a0162d;
+    --color-danger-bg: #fff1f2;
+    --color-danger-line: #e68793;
+    --color-warning: #804400;
+    --color-warning-bg: #fff6df;
+    --color-warning-line: #dca855;
+    --color-positive: #006454;
+    --color-positive-bg: #def8f1;
+    --radius-control: .6rem;
+    --radius-panel: 1rem;
+    --shadow-panel: 0 3px 14px rgb(25 50 85 / 5%);
+}
+.app-shell[data-theme="Evergreen"] {
+    --brand-primary: #006557;
+    --brand-accent: #27604d;
+    --color-canvas: #f1f8f5;
+    --color-heading: #123d35;
+    --color-focus: #006557;
+    --color-subtle: #e9f4ee;
+}
+.app-shell[data-theme="Iris"] {
+    --brand-primary: #6143ac;
+    --brand-accent: #884278;
+    --color-canvas: #f7f5fc;
+    --color-heading: #32264d;
+    --color-focus: #5832a1;
+    --color-subtle: #efeafa;
+}
+:root, .app-shell {
+    --brand-soft: color-mix(in srgb, var(--brand-primary) 7%, var(--color-surface));
+    --brand-line: color-mix(in srgb, var(--brand-primary) 23%, var(--color-surface));
+}

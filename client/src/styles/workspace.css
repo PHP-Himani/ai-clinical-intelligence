@@ -1,0 +1,56 @@
+.workspace { overflow-wrap: anywhere }
+.workspace summary { cursor: pointer }
+.clinical-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+.clinical-panels > *, .clinical-panels [data-report-part] > * { min-width: 0 }
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-height: 2.8rem;
+    margin-bottom: .75rem;
+}
+.panel-heading .actions { margin: 0 }
+.clinical-panels .narrative-form { padding: 1rem }
+.clinical-panels .narrative-actions > div { flex-wrap: wrap; width: 100% }
+.clinical-panels .narrative-actions [type=submit] { flex: 1; padding-inline: .5rem }
+.clinical-panels .case-selector { margin-bottom: .75rem; padding-bottom: .75rem }
+
+@media screen and (min-width: 48rem) {
+    .clinical-panels { grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr) }
+    .clinical-panels > aside { grid-column: 1 / -1 }
+}
+@media screen and (min-width: 72rem) {
+    .clinical-panels { grid-template-columns: minmax(18rem, 5fr) minmax(23rem, 9fr) minmax(18rem, 6fr) }
+    .clinical-panels > aside { grid-column: auto }
+}
+@media print {
+    .clinical-input { display: none }
+    .clinical-panels, .clinical-panels [data-report-part] { display: block }
+}
+
+.clinical-safety[data-tone=neutral] :is(h2, strong, h2 svg) {
+    color: var(--color-body);
+    background: transparent;
+}
+
+.diagnosis-card { padding: .25rem 1rem .75rem }
+.diagnosis-card .ui-accordion > h3 > button { text-align: left; gap: .5rem; font-size: 1rem }
+.diagnosis-card .ui-accordion svg { flex: none }
+.diagnosis-card .ui-accordion [role=region] h3 { margin-top: .75rem }
+.assistant-content .ui-accordion button { text-align: left; gap: .5rem }
+.assistant-content .ui-accordion svg { flex: none }
+
+/* Export all findings and general questions. Targeted questions already appear in each diagnosis. */
+.copying :is(.assistant-controls, [role=tablist], .actions) { display: none !important }
+.copying [data-report-part] [hidden] { display: block !important }
+@media print {
+    .assistant-content :is(.assistant-controls, [role=tablist]) { display: none !important }
+    .workspace [data-report-part] [hidden] { display: block !important }
+}
